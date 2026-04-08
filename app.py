@@ -17,6 +17,9 @@ picture = st.camera_input("Capture your surroundings:")
 
 if picture:
     with st.spinner("Processing visual data..."):
+        # FIX 1: Dynamically get the exact image type from Streamlit (e.g., 'image/png' or 'image/jpeg')
+        mime_type = picture.type 
+        
         # Convert the captured image into Base64 format
         base64_image = base64.b64encode(picture.getvalue()).decode('utf-8')
         
@@ -36,15 +39,17 @@ if picture:
                         {
                             "type": "image_url",
                             "image_url": {
-                                "url": f"data:image/jpeg;base64,{base64_image}",
+                                # FIX 2: Inject the correct dynamic mime type into the URL string
+                                "url": f"data:{mime_type};base64,{base64_image}",
                             },
                         },
                     ],
                 }
             ],
-            # Using Groq's high-speed Vision model
             model="llama-3.2-11b-vision-preview", 
             temperature=0.5,
+            # FIX 3: Explicitly define the maximum token output
+            max_tokens=1024 
         )
         
         # 5. Display the output
