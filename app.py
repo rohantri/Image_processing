@@ -46,7 +46,7 @@ if picture:
                     ],
                 }
             ],
-            model="llama-3.2-11b-vision-preview", 
+            model="meta-llama/llama-4-scout-17b-16e-instruct",
             temperature=0.5,
             # FIX 3: Explicitly define the maximum token output
             max_tokens=1024 
